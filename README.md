@@ -64,6 +64,13 @@ This is the correct answer, as verified by manual inspection of the source data.
 
 This question is fairly straightforward for the LLM with RAG vector database data to answer, as it requires simply looking up the data and determining the max value.
 
+## What I'd do in production
+
+- **Evals:** test lookups, comparisons and aggregates across many players, not one question, and track accuracy as the data grows to multiple seasons.
+- **Right retrieval for the data:** exact numeric questions over structured data are often better served by SQL or a tool call than by semantic search. I'd route by question type and let the eval decide.
+- **Cost and latency:** embed only the fields that matter for retrieval, and re-index incrementally as new weeks arrive.
+- **Security:** scope the vector store per tenant or user and log what was retrieved for each answer, so results can be audited.
+
 ## Conclusion and future work
 
 This was an interesting project that I think clearly demonstrates the capability of RAG to add new data to an LLM.
